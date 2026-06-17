@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPoint Electronics | Trusted Local Gadget Store & Repair Hub</title>
+    <meta name="description" content="TechPoint Electronics is your premier local retail store for genuine smartphones, premium mobile accessories, original earbuds, smartwatches, and certified same-day mobile hardware repair services.">
+    
+    <!-- Google Fonts: Inter (Clean UI & Business typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons for Retail Graphics -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        branddark: '#0f172a',      // Trustworthy Deep Slate Blue
+                        brandblue: '#1e40af',      // Classic Store Accent Blue
+                        brandlightblue: '#eff6ff', // Soft Gray-Blue Backgrounds
+                        brandgreen: '#059669',     // Success / Active Store Badge
+                        textdark: '#1e293b',       // High contrast readable gray
+                        lightbg: '#f8fafc',        // Page Body Base Background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Fine Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e40af;
+        }
+
+        /* SPA Custom Page Transition Animation States */
+        .page-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .page-hidden {
+            opacity: 0;
+            transform: scale(0.99) translateY(10px);
+            pointer-events: none;
+            position: absolute;
+            width: 100%;
+            height: 0;
+            overflow: hidden;
+        }
+        .page-active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+            position: relative;
+            height: auto;
+        }
+
+        /* Glassmorphism Product Card Accents */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+        }
+        .glass-card:hover {
+            border-color: rgba(30, 64, 175, 0.2);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-lightbg text-textdark font-sans flex flex-col min-h-screen">
+
+    <!-- Top Announcement & Store Location Sticky Alert Strip -->
+    <div class="bg-branddark text-white text-xs py-2.5 px-4 font-medium border-b border-blue-900/40 relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4 flex-wrap justify-center text-slate-300">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-store text-brandaccent text-blue-400"></i> TechPoint Mirpur Outlet</span>
+                <span class="hidden md:inline">|</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-blue-400"></i> Open Daily: 10:00 AM - 8:30 PM (Weekly Holiday: Tuesday)</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-semibold">
+                <a href="tel:+8801712345678" class="hover:text-blue-400 transition-colors"><i class="fa-solid fa-phone-flip text-blue-400 mr-1"></i> Call Store: 01712-345678</a>
+                <span class="text-slate-500">|</span>
+                <span id="live-store-indicator" class="flex items-center gap-1.5">
+                    <!-- Dynamic state loader will update this tag on window load -->
+                    <span class="w-2.5 h-2.5 bg-brandgreen rounded-full animate-pulse"></span> Open Now
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Clean Retail Header -->
+    <header class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-200 z-40 shadow-sm transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo brand layout (Real Store feel - bold, local, stable) -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-12 h-12 bg-gradient-to-tr from-branddark to-brandblue text-white rounded-lg flex items-center justify-center shadow-md relative group">
+                        <i class="fa-solid fa-laptop-medical text-xl group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 bg-brandaccent bg-blue-400 rounded-full border-2 border-white"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xl font-extrabold tracking-tight text-branddark">TechPoint</span>
+                            <span class="text-[10px] bg-brandblue/15 text-brandblue px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">Retail & Care</span>
+                        </div>
+                        <span class="text-[11px] tracking-wide text-slate-500 font-medium block -mt-1">Original Electronics & Fast Mobile Repair</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Store Route Navigation -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-3">
+                    <button onclick="navigateTo('home')" class="nav-btn px-4 py-2 text-sm font-semibold tracking-wide rounded-md transition-all text-brandblue bg-brandlightblue" data-page="home">Home</button>
+                    <button onclick="navigateTo('products')" class="nav-btn px-4 py-2 text-sm font-semibold tracking-wide rounded-md transition-all text-slate-600 hover:bg-slate-100 hover:text-branddark" data-page="products">Products Shop</button>
+                    <button onclick="navigateTo('services')" class="nav-btn px-4 py-2 text-sm font-semibold tracking-wide rounded-md transition-all text-slate-600 hover:bg-slate-100 hover:text-branddark" data-page="services">Repair & Services</button>
+                    <button onclick="navigateTo('about')" class="nav-btn px-4 py-2 text-sm font-semibold tracking-wide rounded-md transition-all text-slate-600 hover:bg-slate-100 hover:text-branddark" data-page="about">About Our Store</button>
+                    <button onclick="navigateTo('contact')" class="nav-btn px-4 py-2 text-sm font-semibold tracking-wide rounded-md transition-all text-slate-600 hover:bg-slate-100 hover:text-branddark" data-page="contact">Contact & Hours</button>
+                </nav>
+
+                <!-- Action CTA Desktop Area -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <button onclick="navigateTo('services')" class="px-5 py-2.5 bg-brandblue hover:bg-blue-800 text-white text-xs font-bold tracking-wide uppercase rounded-md shadow-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-sm"></i> Repair Price Estimate
+                    </button>
+                </div>
+
+                <!-- Mobile Navigation Bar Button -->
+                <div class="md:hidden">
+                    <button id="hamburger-btn" class="p-2.5 rounded-lg border border-slate-200 text-slate-700 bg-slate-50 hover:bg-slate-100 focus:outline-none transition-colors">
+                        <i class="fa-solid fa-bars text-lg" id="hamburger-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dynamic Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 absolute w-full left-0 p-5 flex flex-col space-y-3 shadow-xl z-50">
+            <button onclick="navigateTo('home'); toggleMenu()" class="mobile-nav-btn text-left py-3 px-4 rounded-lg text-sm font-bold text-brandblue bg-brandlightblue" data-page="home">Home Page</button>
+            <button onclick="navigateTo('products'); toggleMenu()" class="mobile-nav-btn text-left py-3 px-4 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100" data-page="products">Products Shop</button>
+            <button onclick="navigateTo('services'); toggleMenu()" class="mobile-nav-btn text-left py-3 px-4 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100" data-page="services">Repair Services</button>
+            <button onclick="navigateTo('about'); toggleMenu()" class="mobile-nav-btn text-left py-3 px-4 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100" data-page="about">About Our Store</button>
+            <button onclick="navigateTo('contact'); toggleMenu()" class="mobile-nav-btn text-left py-3 px-4 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100" data-page="contact">Contact Details</button>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                <a href="tel:+8801712345678" class="text-center py-3 rounded-lg bg-slate-100 text-branddark text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> Call Outlet Directly
+                </a>
+                <button onclick="navigateTo('services'); toggleMenu()" class="w-full text-center py-3 rounded-lg bg-brandblue text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-calculator"></i> Repair Estimator
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Root Router Wrapper -->
+    <main class="flex-grow">
+
+        <!-- ============================================= -->
+        <!-- SECTION 1: HOME PAGE (The Neighborhood Shop Portal) -->
+        <!-- ============================================= -->
+        <div id="page-home" class="page-transition page-active">
+            
+            <!-- Hero Section (Clean store-centric layout showcasing trust and inventory) -->
+            <section class="relative bg-slate-900 overflow-hidden py-14 sm:py-20 lg:py-24 text-white">
+                <!-- Visual Background Elements (Subtle Grid to feel like technology) -->
+                <div class="absolute inset-0 bg-[radial-gradient(#1e3a8a_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none"></div>
+                <div class="absolute -top-32 -right-32 w-96 h-96 bg-brandblue/30 rounded-full blur-[120px] pointer-events-none"></div>
+                
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        
+                        <!-- Hero Content Info (Focus on physical store location & benefits) -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300 text-[11px] font-semibold uppercase tracking-wider">
+                                <i class="fa-solid fa-circle-check text-brandgreen text-green-400"></i> 100% Genuine Products & Official Warranty
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white font-sans">
+                                Buy Genuine Gadgets & <br>
+                                <span class="text-blue-400">Get Same-Day Repair</span> <br class="hidden sm:block">
+                                At Your Local Store
+                            </h1>
+                            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                                Welcome to <strong class="text-white">TechPoint Electronics</strong>. We offer the finest smartphones, earbuds, powerbanks, smartwatches, and guaranteed expert mobile repairs with a 30-day service warranty. Visited by 10,000+ local happy customers.
+                            </p>
+                            
+                            <!-- Real Retail Store Highlights Badges -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-lg mx-auto lg:mx-0 text-left text-xs text-slate-300">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-award text-blue-400 text-sm"></i> Original Stock Only</span>
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-wrench text-blue-400 text-sm"></i> Fast 1-Hour Fixes</span>
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-shield text-blue-400 text-sm"></i> Official Brand Claim</span>
+                            </div>
+
+                            <!-- CTAs for local customer convenience -->
+                            <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start pt-3">
+                                <button onclick="navigateTo('products')" class="px-7 py-3.5 rounded-md bg-brandblue hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-brandblue/10 flex items-center justify-center gap-2">
+                                    Browse Shop Items <i class="fa-solid fa-store-slash"></i>
+                                </button>
+                                <button onclick="navigateTo('services')" class="px-7 py-3.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                    Calculate Repair Price <i class="fa-solid fa-toolbox text-blue-400"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero Right Side Showcase (Actual retail products and service table) -->
+                        <div class="lg:col-span-5 flex justify-center relative">
+                            <div class="glass-card bg-slate-950/80 border-slate-800 p-6 rounded-2xl w-full max-w-md shadow-2xl relative">
+                                <div class="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
+                                    Hot Deals In-store!
+                                </div>
+                                <h3 class="font-bold text-sm text-white flex items-center gap-2 border-b border-slate-800 pb-3 mb-4">
+                                    <i class="fa-solid fa-bolt text-yellow-400"></i> This Week's Store Highlights
+                                </h3>
+                                
+                                <!-- Featured Hot Item Mock Row 1 -->
+                                <div class="flex gap-3.5 items-center bg-slate-900/50 p-3 rounded-lg border border-slate-800 hover:border-blue-500/30 transition-all cursor-pointer" onclick="navigateTo('products')">
+                                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&q=80&w=200" 
+                                         alt="Anker Soundcore Space A40" 
+                                         class="w-12 h-12 object-cover rounded bg-white p-1"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/200x200/1e293b/ffffff?text=Earbuds';">
+                                    <div class="flex-grow">
+                                        <h4 class="font-semibold text-xs text-white">Anker Soundcore A40 Earbuds</h4>
+                                        <p class="text-[10px] text-slate-400 font-medium">50H Playback, Hi-Res Audio</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-blue-400">$69.00</span>
+                                            <span class="text-[10px] text-slate-500 line-through">$85.00</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-green-400"><i class="fa-solid fa-circle text-[7px] mr-1"></i>In Stock</span>
+                                </div>
+
+                                <!-- Featured Hot Item Mock Row 2 -->
+                                <div class="flex gap-3.5 items-center bg-slate-900/50 p-3 rounded-lg border border-slate-800 hover:border-blue-500/30 transition-all cursor-pointer mt-3" onclick="navigateTo('products')">
+                                    <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&q=80&w=200" 
+                                         alt="Smartwatch Ultra Series" 
+                                         class="w-12 h-12 object-cover rounded bg-white p-1"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/200x200/1e293b/ffffff?text=Watch';">
+                                    <div class="flex-grow">
+                                        <h4 class="font-semibold text-xs text-white">Oraimo Watch 4 Plus NFC</h4>
+                                        <p class="text-[10px] text-slate-400 font-medium">1.96" HD Display, Call Support</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-blue-400">$39.00</span>
+                                            <span class="text-[10px] text-slate-500 line-through">$49.00</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-green-400"><i class="fa-solid fa-circle text-[7px] mr-1"></i>In Stock</span>
+                                </div>
+
+                                <!-- Local Store Trust Box inside Hero -->
+                                <div class="mt-4 pt-4 border-t border-slate-800 text-center">
+                                    <p class="text-[11px] text-slate-400 italic">"Walk into our store today, check the product physically, and pay in hand. Safe & secure neighborhood commerce."</p>
+                                    <div class="flex justify-center gap-3 mt-3">
+                                        <span class="text-[10px] bg-slate-800 text-slate-300 font-bold px-2 py-1 rounded">📍 Near Mirpur-10 Circle</span>
+                                        <span class="text-[10px] bg-slate-800 text-slate-300 font-bold px-2 py-1 rounded">💳 Card / bKash Accepted</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust Badges Section -->
+            <section class="py-10 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                        <!-- Badge 1 -->
+                        <div class="pt-4 md:pt-0">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 text-brandblue flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-solid fa-shield-halved text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-branddark">100% Genuine Gadgets</h4>
+                            <p class="text-[11px] text-slate-500 mt-1 max-w-[200px] mx-auto">No replicas, copy products, or refurbished lots. Only original brands.</p>
+                        </div>
+                        <!-- Badge 2 -->
+                        <div class="pt-4 md:pt-0">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 text-brandblue flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-branddark">Expert Technician Care</h4>
+                            <p class="text-[11px] text-slate-500 mt-1 max-w-[200px] mx-auto">On-site motherboard diagnoses, original display replacements, and battery installations.</p>
+                        </div>
+                        <!-- Badge 3 -->
+                        <div class="pt-4 md:pt-0">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 text-brandblue flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-solid fa-handshake text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-branddark">30-Day Service Guarantee</h4>
+                            <p class="text-[11px] text-slate-500 mt-1 max-w-[200px] mx-auto">Any repair issue within 30 days is fixed again completely free of cost.</p>
+                        </div>
+                        <!-- Badge 4 -->
+                        <div class="pt-4 md:pt-0">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 text-brandblue flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-solid fa-comments text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-branddark">Instant WhatsApp Help</h4>
+                            <p class="text-[11px] text-slate-500 mt-1 max-w-[200px] mx-auto">Send product photos, discuss specs, or ask for availability instantly on chat.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured In-Store Products Section -->
+            <section class="py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-brandblue uppercase tracking-widest block mb-1">Handpicked Best Deals</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-branddark font-sans">Featured Gadgets in Stock</h2>
+                        </div>
+                        <button onclick="navigateTo('products')" class="text-sm font-bold text-brandblue hover:text-blue-800 flex items-center gap-1 group">
+                            Explore Full Catalog <i class="fa-solid fa-circle-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <!-- Grid containing highly realistic localized inventory -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                        
+                        <!-- Real Product Card 1 -->
+                        <div class="glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                            <div class="p-4 relative">
+                                <span class="absolute top-4 left-4 bg-blue-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider z-10">Best Seller</span>
+                                <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3 relative">
+                                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&q=80&w=400" 
+                                         alt="Earbuds" 
+                                         class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Audio';">
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5 pt-1 space-y-2.5">
+                                <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Earbuds & Audio</div>
+                                <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Anker Soundcore Life P2i</h3>
+                                <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">Dual micro controllers, deep bass boosters, 28-hour playtime with type-C fast charging.</p>
+                                
+                                <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                    <div>
+                                        <span class="text-xs text-slate-400 line-through block">$45.00</span>
+                                        <span class="text-sm font-extrabold text-brandblue">$32.00</span>
+                                    </div>
+                                    <button onclick="triggerWhatsAppOrder('Anker Soundcore Life P2i', '$32.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                        <i class="fa-brands fa-whatsapp text-xs"></i> Check Stock
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real Product Card 2 -->
+                        <div class="glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                            <div class="p-4 relative">
+                                <span class="absolute top-4 left-4 bg-amber-500 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider z-10">Trending</span>
+                                <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3 relative">
+                                    <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?auto=format&fit=crop&q=80&w=400" 
+                                         alt="Smartwatch" 
+                                         class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Smartwatch';">
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5 pt-1 space-y-2.5">
+                                <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Smart Watches</div>
+                                <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Xiaomi Redmi Watch 3 Active</h3>
+                                <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">1.83" big screen display, Bluetooth calling support, 100+ fitness modes with continuous health tracking.</p>
+                                
+                                <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                    <div>
+                                        <span class="text-xs text-slate-400 line-through block">$65.00</span>
+                                        <span class="text-sm font-extrabold text-brandblue">$49.00</span>
+                                    </div>
+                                    <button onclick="triggerWhatsAppOrder('Xiaomi Redmi Watch 3 Active', '$49.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                        <i class="fa-brands fa-whatsapp text-xs"></i> Check Stock
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real Product Card 3 -->
+                        <div class="glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                            <div class="p-4 relative">
+                                <span class="absolute top-4 left-4 bg-branddark text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider z-10">Power Station</span>
+                                <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3 relative">
+                                    <img src="https://images.unsplash.com/photo-1609592424109-dd9892f1b177?auto=format&fit=crop&q=80&w=400" 
+                                         alt="Power Bank" 
+                                         class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Powerbank';">
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5 pt-1 space-y-2.5">
+                                <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Power Banks</div>
+                                <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Anker PowerCore 20,000mAh</h3>
+                                <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">PowerIQ charging optimization, dual high output sockets, certified safe with local replacement guarantee.</p>
+                                
+                                <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                    <div>
+                                        <span class="text-xs text-slate-400 line-through block">$35.00</span>
+                                        <span class="text-sm font-extrabold text-brandblue">$28.00</span>
+                                    </div>
+                                    <button onclick="triggerWhatsAppOrder('Anker PowerCore 20,000mAh', '$28.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                        <i class="fa-brands fa-whatsapp text-xs"></i> Check Stock
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real Product Card 4 -->
+                        <div class="glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                            <div class="p-4 relative">
+                                <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider z-10">Pure Genuine</span>
+                                <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3 relative">
+                                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=400" 
+                                         alt="Smartphones" 
+                                         class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Smartphone';">
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5 pt-1 space-y-2.5">
+                                <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Smartphones</div>
+                                <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Samsung Galaxy A15 (8/128GB)</h3>
+                                <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">Super AMOLED vivid screen, 50MP dynamic photography sensor, reliable warranty backup.</p>
+                                
+                                <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                    <div>
+                                        <span class="text-xs text-slate-400 line-through block">$195.00</span>
+                                        <span class="text-sm font-extrabold text-brandblue">$179.00</span>
+                                    </div>
+                                    <button onclick="triggerWhatsAppOrder('Samsung Galaxy A15 (8/128GB)', '$179.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                        <i class="fa-brands fa-whatsapp text-xs"></i> Check Stock
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Services Section (Local trust highlights) -->
+            <section class="py-16 bg-white border-t border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-5 space-y-5">
+                            <span class="text-xs font-bold text-brandblue uppercase tracking-widest block"><i class="fa-solid fa-screwdriver-wrench mr-1"></i> Quick Care Support</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-branddark font-sans leading-tight">Need Urgent Mobile Repairs?</h2>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Don't let a broken screen or faulty battery halt your routine. Our on-site lab handles display replacements, battery swaps, and software issues while you wait inside our lounge.
+                            </p>
+                            <ul class="space-y-2.5 text-xs text-slate-700 font-medium">
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-brandgreen text-green-600"></i> Original Parts / OEM Grade Displays</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-brandgreen text-green-600"></i> Fixed pricing layout - no hidden labor costs</li>
+                                <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-brandgreen text-green-600"></i> Safe diagnostics in front of your eyes</li>
+                            </ul>
+                            <div class="pt-3">
+                                <button onclick="navigateTo('services')" class="px-6 py-3 rounded bg-branddark hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2">
+                                    Calculate My Repair Bill <i class="fa-solid fa-arrow-right-long text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Local store live stats grid -->
+                        <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+                            <!-- Stat Card 1 -->
+                            <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 text-center">
+                                <span class="text-3xl sm:text-4xl font-extrabold text-brandblue block">8 Years</span>
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-widest block mt-1">Store Reputation</span>
+                                <p class="text-[10px] text-slate-400 mt-2">Serving local residents since 2018 with genuine mobile gear.</p>
+                            </div>
+                            <!-- Stat Card 2 -->
+                            <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 text-center">
+                                <span class="text-3xl sm:text-4xl font-extrabold text-brandblue block">12,500+</span>
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-widest block mt-1">Gadgets Sold</span>
+                                <p class="text-[10px] text-slate-400 mt-2">From premium wireless buds to multi-port high power blocks.</p>
+                            </div>
+                            <!-- Stat Card 3 -->
+                            <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 text-center">
+                                <span class="text-3xl sm:text-4xl font-extrabold text-brandblue block">4,200+</span>
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-widest block mt-1">Phones Repaired</span>
+                                <p class="text-[10px] text-slate-400 mt-2">Motherboard, cracked screen, and liquid recovery successes.</p>
+                            </div>
+                            <!-- Stat Card 4 -->
+                            <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 text-center">
+                                <span class="text-3xl sm:text-4xl font-extrabold text-brandblue block">4.8 Stars</span>
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-widest block mt-1">Google reviews</span>
+                                <p class="text-[10px] text-slate-400 mt-2">Highly recommended neighborhood store in local communities.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customer Reviews Section -->
+            <section class="py-16 bg-slate-50">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="text-xs font-bold text-brandblue uppercase tracking-widest block mb-1">Honest Word of Mouth</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-branddark mb-12">What Your Neighbors Say</h2>
+
+                    <div class="glass-card bg-white rounded-2xl p-8 border border-slate-200 relative shadow-md">
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-brandblue rounded-full flex items-center justify-center text-white text-lg shadow-md">
+                            <i class="fa-solid fa-quote-left"></i>
+                        </div>
+                        
+                        <!-- Static/Dynamic Testimonial Node -->
+                        <div class="space-y-5 pt-3">
+                            <p id="local-review-quote" class="text-slate-700 text-sm sm:text-base italic leading-relaxed">
+                                "My Xiaomi device fell down and the screen completely shattered. Checked dynamic pricing options on this site and visited the Mirpur-10 outlet. The engineer replaced my display in 45 mins. Flawless service with 30 days guarantee card!"
+                            </p>
+                            <div class="flex justify-center text-amber-500 text-xs gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="border-t border-slate-100 pt-4 max-w-[250px] mx-auto">
+                                <h4 id="local-review-name" class="font-extrabold text-xs sm:text-sm text-branddark">Ashfaqur Rahman</h4>
+                                <p id="local-review-sub" class="text-[10px] text-slate-400 uppercase tracking-widest mt-0.5">Mirpur 11 Resident</p>
+                            </div>
+                        </div>
+
+                        <!-- Next / Prev controls -->
+                        <div class="flex justify-between items-center absolute w-full left-0 px-4 sm:px-6 top-1/2 -translate-y-1/2 pointer-events-none">
+                            <button onclick="slideReviews(-1)" class="w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-brandblue text-slate-600 hover:text-brandblue flex items-center justify-center shadow transition-all pointer-events-auto"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                            <button onclick="slideReviews(1)" class="w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-brandblue text-slate-600 hover:text-brandblue flex items-center justify-center shadow transition-all pointer-events-auto"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Store Location & Hours CTA Map Block -->
+            <section class="py-16 bg-white border-t border-slate-200 relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-branddark text-white rounded-2xl p-6 sm:p-12 relative overflow-hidden shadow-xl">
+                        <!-- BG Light Effects -->
+                        <div class="absolute top-1/2 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center relative z-10">
+                            <div class="space-y-5 text-center lg:text-left">
+                                <span class="bg-blue-600 text-[10px] font-bold uppercase px-3 py-1 rounded tracking-widest text-white">Visit Our Physical Outlet</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold font-sans leading-tight">Drop By Our Store Today</h2>
+                                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed font-light">
+                                    No need to rely on speculative shipping of fragile electronics. Visit our brick-and-mortar outlet. Touch, test, verify official warranty, and buy directly. Same-day walk-in hardware services available!
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start text-xs pt-2">
+                                    <span class="flex items-center gap-2 justify-center lg:justify-start"><i class="fa-solid fa-location-dot text-blue-400"></i> Opp. City Bank, Mirpur 10 Circle, Dhaka</span>
+                                    <span class="flex items-center gap-2 justify-center lg:justify-start"><i class="fa-solid fa-phone text-blue-400"></i> 01712-345678</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center gap-3.5 flex-col sm:flex-row">
+                                <button onclick="navigateTo('contact')" class="px-7 py-4 rounded bg-brandblue hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                    Get Store Directions <i class="fa-solid fa-map-location-dot"></i>
+                                </button>
+                                <button onclick="openWhatsAppChat('General Enquiry from techpoint.com')" class="px-7 py-4 rounded bg-brandgreen hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                    Chat On WhatsApp <i class="fa-brands fa-whatsapp text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ============================================= -->
+        <!-- SECTION 2: PRODUCTS PAGE (Realistic Catalog) -->
+        <!-- ============================================= -->
+        <div id="page-products" class="page-transition page-hidden">
+            <!-- Header Section -->
+            <section class="py-12 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+                    <span class="text-xs font-bold text-brandblue uppercase tracking-widest block">Authentic Local Inventory</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-branddark">Our In-Store Electronics & Accessories</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto font-medium">All products listed are active in stock at our Mirpur store. Drop in to check physically or message us for home delivery details.</p>
+                </div>
+            </section>
+
+            <!-- Filters Bar & Search Engine -->
+            <section class="py-6 bg-slate-100 border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-4 items-center justify-between">
+                    <!-- Search Input -->
+                    <div class="relative w-full md:w-80">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="product-search-input" onkeyup="filterProductList()" placeholder="Search gadgets (e.g. Anker, Xiaomi)..." class="w-full bg-white border border-slate-300 focus:border-brandblue rounded-lg pl-9 pr-4 py-2.5 text-xs text-branddark outline-none transition-colors shadow-sm">
+                    </div>
+
+                    <!-- Category filter tags -->
+                    <div class="flex flex-wrap gap-2 justify-center w-full md:w-auto">
+                        <button onclick="filterProductCategory('all')" class="prod-cat-btn px-4 py-2 rounded-full text-xs font-bold tracking-wide uppercase transition-all bg-brandblue text-white shadow-sm" id="p-btn-all">All Stock</button>
+                        <button onclick="filterProductCategory('smartphones')" class="prod-cat-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-white border border-slate-300 text-slate-600 hover:text-brandblue hover:border-brandblue" id="p-btn-smartphones">Smartphones</button>
+                        <button onclick="filterProductCategory('earbuds')" class="prod-cat-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-white border border-slate-300 text-slate-600 hover:text-brandblue hover:border-brandblue" id="p-btn-earbuds">Earbuds</button>
+                        <button onclick="filterProductCategory('watches')" class="prod-cat-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-white border border-slate-300 text-slate-600 hover:text-brandblue hover:border-brandblue" id="p-btn-watches">Smart Watches</button>
+                        <button onclick="filterProductCategory('powerbanks')" class="prod-cat-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-white border border-slate-300 text-slate-600 hover:text-brandblue hover:border-brandblue" id="p-btn-powerbanks">Power Banks</button>
+                        <button onclick="filterProductCategory('accessories')" class="prod-cat-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-white border border-slate-300 text-slate-600 hover:text-brandblue hover:border-brandblue" id="p-btn-accessories">Accessories</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Grid -->
+            <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="products-catalog-grid">
+                    
+                    <!-- PRODUCT ITEM 1 -->
+                    <div class="product-card-node glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300" data-cat="smartphones">
+                        <div class="p-4 relative">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">In Stock</span>
+                            <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                                <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&q=80&w=400" alt="Smartphone" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Smart+Phone';">
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-1 space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Smartphones</div>
+                            <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Xiaomi Redmi 13C</h3>
+                            <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">6GB RAM, 128GB Storage, 50MP AI Dual Camera setup with 5000mAh durable battery.</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through block">$149.00</span>
+                                    <span class="text-sm font-extrabold text-brandblue">$129.00</span>
+                                </div>
+                                <button onclick="triggerWhatsAppOrder('Xiaomi Redmi 13C', '$129.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT ITEM 2 -->
+                    <div class="product-card-node glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300" data-cat="earbuds">
+                        <div class="p-4 relative">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">In Stock</span>
+                            <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                                <img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&q=80&w=400" alt="Earbuds" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Audio';">
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-1 space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Earbuds</div>
+                            <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Anker Soundcore Life Note 3i</h3>
+                            <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">Active Noise Cancelling (ANC), 4 integrated mics, hybrid drivers with customized EQ profiles.</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through block">$59.00</span>
+                                    <span class="text-sm font-extrabold text-brandblue">$42.00</span>
+                                </div>
+                                <button onclick="triggerWhatsAppOrder('Anker Note 3i', '$42.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT ITEM 3 -->
+                    <div class="product-card-node glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300" data-cat="watches">
+                        <div class="p-4 relative">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">In Stock</span>
+                            <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                                <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=400" alt="Watch" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Watch';">
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-1 space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Smart Watches</div>
+                            <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Kieslect Calling Watch Ks Pro</h3>
+                            <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">2.01" AMOLED huge screen, fast stable bluetooth calling, customized OS widget systems.</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through block">$85.00</span>
+                                    <span class="text-sm font-extrabold text-brandblue">$72.00</span>
+                                </div>
+                                <button onclick="triggerWhatsAppOrder('Kieslect Ks Pro', '$72.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT ITEM 4 -->
+                    <div class="product-card-node glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300" data-cat="powerbanks">
+                        <div class="p-4 relative">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">In Stock</span>
+                            <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                                <img src="https://images.unsplash.com/photo-1609592424109-dd9892f1b177?auto=format&fit=crop&q=80&w=400" alt="Powerbank" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Power+Bank';">
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-1 space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Power Banks</div>
+                            <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Joyroom 10,000mAh 22.5W Mini</h3>
+                            <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">Pocket-sized compact build, built-in display screen showing active power level, Type-C charging.</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through block">$22.00</span>
+                                    <span class="text-sm font-extrabold text-brandblue">$18.00</span>
+                                </div>
+                                <button onclick="triggerWhatsAppOrder('Joyroom 10000mAh', '$18.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT ITEM 5 -->
+                    <div class="product-card-node glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300" data-cat="accessories">
+                        <div class="p-4 relative">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">In Stock</span>
+                            <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                                <img src="https://images.unsplash.com/photo-1541140111813-8222e9d90981?auto=format&fit=crop&q=80&w=400" alt="Charger" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Accessories';">
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-1 space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Accessories</div>
+                            <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Anker Nano II 30W Wall Charger</h3>
+                            <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">GaN II advanced safe-charging tech, ultra compact mini block, safe voltage guards.</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through block">$25.00</span>
+                                    <span class="text-sm font-extrabold text-brandblue">$19.00</span>
+                                </div>
+                                <button onclick="triggerWhatsAppOrder('Anker Nano II 30W', '$19.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT ITEM 6 -->
+                    <div class="product-card-node glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300" data-cat="smartphones">
+                        <div class="p-4 relative">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">In Stock</span>
+                            <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                                <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&q=80&w=400" alt="Smartphone" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Smartphone';">
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-1 space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Smartphones</div>
+                            <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Samsung Galaxy A35 5G</h3>
+                            <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">8GB RAM, 128GB Flash, 120Hz smooth AMOLED, secure Knox Vault data privacy shield.</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through block">$325.00</span>
+                                    <span class="text-sm font-extrabold text-brandblue">$299.00</span>
+                                </div>
+                                <button onclick="triggerWhatsAppOrder('Samsung Galaxy A35', '$299.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT ITEM 7 -->
+                    <div class="product-card-node glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300" data-cat="earbuds">
+                        <div class="p-4 relative">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">In Stock</span>
+                            <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=400" alt="Headphone" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Headphone';">
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-1 space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Earbuds</div>
+                            <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">OnePlus Nord Buds 2r</h3>
+                            <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">Dolby Atmos audio compatibility, double microphone filters for clear voice calls, 38-hour battery.</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through block">$38.00</span>
+                                    <span class="text-sm font-extrabold text-brandblue">$29.00</span>
+                                </div>
+                                <button onclick="triggerWhatsAppOrder('OnePlus Nord Buds 2r', '$29.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT ITEM 8 -->
+                    <div class="product-card-node glass-card bg-white rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300" data-cat="watches">
+                        <div class="p-4 relative">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">In Stock</span>
+                            <div class="h-44 w-full bg-slate-100 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                                <img src="https://images.unsplash.com/photo-1517502884422-41eaaced0168?auto=format&fit=crop&q=80&w=400" alt="Watch" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f1f5f9/0f172a?text=Watch';">
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-1 space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Smart Watches</div>
+                            <h3 class="font-bold text-xs sm:text-sm text-branddark group-hover:text-brandblue transition-colors line-clamp-1">Colmi C81 Premium AMOLED</h3>
+                            <p class="text-[11px] text-slate-500 leading-normal line-clamp-2">2.0" screen dial, continuous heart rate check, elegant dynamic metallic frame straps.</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through block">$45.00</span>
+                                    <span class="text-sm font-extrabold text-brandblue">$35.00</span>
+                                </div>
+                                <button onclick="triggerWhatsAppOrder('Colmi C81 Watch', '$35.00')" class="px-3 py-1.5 bg-brandgreen hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> Buy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ============================================= -->
+        <!-- SECTION 3: SERVICES PAGE (Estimator Tool) -->
+        <!-- ============================================= -->
+        <div id="page-services" class="page-transition page-hidden">
+            <!-- Header Section -->
+            <section class="py-12 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+                    <span class="text-xs font-bold text-brandblue uppercase tracking-widest block">On-Site Lab Support</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-branddark">Professional Mobile Hardware Repairs</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto font-medium">We offer transparent, fixed pricing options on mobile repairs. Select your specifications below to calculate estimated bill.</p>
+                </div>
+            </section>
+
+            <!-- Interactive Price Estimator Tool Block -->
+            <section class="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-lg relative">
+                    <div class="absolute top-0 right-10 -translate-y-1/2 bg-brandblue text-white text-xs font-bold px-4 py-1.5 rounded-full shadow">
+                        Live Estimator v2.6
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-branddark text-center mb-8 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calculator text-brandblue"></i> Mobile Repair Cost Estimator
+                    </h3>
+
+                    <!-- Price calculator container -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                        
+                        <!-- Inputs Column -->
+                        <div class="space-y-5">
+                            <div class="space-y-1.5">
+                                <label for="calc-brand" class="text-[11px] font-bold text-branddark uppercase tracking-wider block">1. Select Device Brand</label>
+                                <select id="calc-brand" onchange="updateCalcModels()" class="w-full bg-slate-50 border border-slate-300 focus:border-brandblue rounded-lg p-3 text-xs text-branddark outline-none transition-colors">
+                                    <option value="" disabled selected>Choose Brand...</option>
+                                    <option value="apple">Apple iPhone</option>
+                                    <option value="samsung">Samsung</option>
+                                    <option value="xiaomi">Xiaomi / Redmi</option>
+                                    <option value="realme">Realme</option>
+                                    <option value="oneplus">OnePlus</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="calc-model" class="text-[11px] font-bold text-branddark uppercase tracking-wider block">2. Select Model Family</label>
+                                <select id="calc-model" class="w-full bg-slate-50 border border-slate-300 focus:border-brandblue rounded-lg p-3 text-xs text-branddark outline-none transition-colors">
+                                    <option value="" disabled selected>Please choose brand first...</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="calc-issue" class="text-[11px] font-bold text-branddark uppercase tracking-wider block">3. Select Hardware Issue</label>
+                                <select id="calc-issue" class="w-full bg-slate-50 border border-slate-300 focus:border-brandblue rounded-lg p-3 text-xs text-branddark outline-none transition-colors">
+                                    <option value="" disabled selected>Choose Issue...</option>
+                                    <option value="screen">Broken Display / Glass Replacement</option>
+                                    <option value="battery">Battery Drain / Battery Replacement</option>
+                                    <option value="charging">Charging Port / Connection Fix</option>
+                                    <option value="camera">Rear/Front Camera Glass replacement</option>
+                                    <option value="software">Bootloop / Software Unlocking support</option>
+                                </select>
+                            </div>
+
+                            <button onclick="calculateRepairBill()" class="w-full py-3.5 rounded-lg bg-brandblue hover:bg-blue-800 text-white font-bold text-xs uppercase tracking-wider transition-all shadow flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Calculate Estimated Bill
+                            </button>
+                        </div>
+
+                        <!-- Bill Outputs Column (Fills visually after calculation) -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 h-full flex flex-col justify-between space-y-6" id="calc-result-box">
+                            <div class="text-center py-10 text-slate-400 space-y-2">
+                                <i class="fa-solid fa-calculator text-4xl block text-slate-300"></i>
+                                <p class="text-xs font-semibold">Enter your phone specifications on the left to see cost estimate breakdown.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Regular Care Category Cards List -->
+            <section class="py-12 bg-slate-50 border-t border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h3 class="text-xl font-bold text-branddark text-center mb-10">Our Specialized Care Services</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        
+                        <!-- Card 1 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-3">
+                            <div class="w-10 h-10 bg-blue-100 text-brandblue rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                            <h4 class="font-bold text-sm text-branddark">Screen Replacement</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Original OEM Displays & Touch glass separators. High sensitivity responsiveness with a 30-day warrantied trial.</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-3">
+                            <div class="w-10 h-10 bg-blue-100 text-brandblue rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-battery-three-quarters"></i></div>
+                            <h4 class="font-bold text-sm text-branddark">Original Batteries</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Certified replacement battery packs for all brands. Solves heating, fast-drainage issues, and random reboots instantly.</p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-3">
+                            <div class="w-10 h-10 bg-blue-100 text-brandblue rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-gear"></i></div>
+                            <h4 class="font-bold text-sm text-branddark">Software Unlocking</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Official firmware upgrades, IMEI lock resolution, data backup recovery, and clean boot recovery for bricked setups.</p>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-3">
+                            <div class="w-10 h-10 bg-blue-100 text-brandblue rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-microchip"></i></div>
+                            <h4 class="font-bold text-sm text-branddark">Motherboard Fixing</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Micro-soldering, IC replacement, network receiver repairs, and liquid damage oxidation cleaning services.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ============================================= -->
+        <!-- SECTION 4: ABOUT OUR STORE                    -->
+        <!-- ============================================= -->
+        <div id="page-about" class="page-transition page-hidden">
+            <!-- Header Section -->
+            <section class="py-12 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+                    <span class="text-xs font-bold text-brandblue uppercase tracking-widest block">Est. 2018 in Mirpur</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-branddark">The Story of TechPoint Electronics</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto font-medium">Built on local trust, transparency in repairs, and dynamic customer relationships.</p>
+                </div>
+            </section>
+
+            <!-- History Content Box -->
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-5">
+                        <h2 class="text-2xl font-extrabold text-branddark font-sans">Serving Mirpur with Honesty and Expertise</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            TechPoint Electronics started in 2018 with a simple goal: to provide residents with an authentic alternative to overpriced service centers and unreliable third-party shops.
+                        </p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Over the years, we grew from a small accessories desk into a fully equipped retail and mobile repair center. Our strategy remains clear: <strong>no dynamic hidden fees, no copy-cat inventory, and honest diagnostic updates.</strong>
+                        </p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            We source accessories straight from authorized distributors. When you buy from TechPoint, you know exactly what kind of warranty you are receiving.
+                        </p>
+                    </div>
+                    <div>
+                        <!-- Realistic local workplace image -->
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd376a?auto=format&fit=crop&q=80&w=600" 
+                             alt="Repair Workbench" 
+                             class="rounded-xl border border-slate-200 w-full object-cover shadow-md h-[320px]"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/ffffff?text=Work+Bench';">
+                    </div>
+                </div>
+
+                <!-- Team Cards Block -->
+                <div class="space-y-8">
+                    <h3 class="text-xl font-bold text-branddark text-center">Meet Our Expert Team</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        
+                        <!-- Team member 1 -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-5 text-center space-y-3">
+                            <div class="w-20 h-20 bg-blue-100 text-brandblue rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">RC</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-branddark">Rahat Chowdhury</h4>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mt-0.5">Founder & Business Lead</p>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Committed to ensuring every product sold at TechPoint is 100% authentic.</p>
+                        </div>
+
+                        <!-- Team member 2 -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-5 text-center space-y-3">
+                            <div class="w-20 h-20 bg-blue-100 text-brandblue rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">SK</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-branddark">Sajjad Karim</h4>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mt-0.5">Head Hardware Engineer</p>
+                            </div>
+                            <p class="text-[11px] text-slate-500">10+ years of motherboard soldering experience. Specialized in chip repairs.</p>
+                        </div>
+
+                        <!-- Team member 3 -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-5 text-center space-y-3">
+                            <div class="w-20 h-20 bg-blue-100 text-brandblue rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">MA</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-branddark">Maria Akter</h4>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mt-0.5">Customer Support Lead</p>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Coordinates WhatsApp checkouts, delivery schedules, and warranty claims.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ============================================= -->
+        <!-- SECTION 5: CONTACT & HOURS                    -->
+        <!-- ============================================= -->
+        <div id="page-contact" class="page-transition page-hidden">
+            <!-- Header Section -->
+            <section class="py-12 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+                    <span class="text-xs font-bold text-brandblue uppercase tracking-widest block">Locate Our Outlet</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-branddark">Store Coordinates & Working Hours</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto font-medium">Walk straight in or leave us a message below. We respond within 15 minutes during operating hours.</p>
+                </div>
+            </section>
+
+            <!-- Grid containing localized map coordinates and dynamic working schedules -->
+            <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Left: Real Location & Hours -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-5 shadow-sm">
+                            <h3 class="font-bold text-sm uppercase text-brandblue tracking-widest">TechPoint Mirpur Outlet</h3>
+                            
+                            <div class="space-y-4 text-xs text-slate-700">
+                                <div class="flex gap-3.5 items-start">
+                                    <span class="text-brandblue text-base mt-0.5"><i class="fa-solid fa-map-location-dot"></i></span>
+                                    <div>
+                                        <h4 class="font-bold text-branddark">Physical Address</h4>
+                                        <p class="mt-0.5 text-slate-500">Shop #14, Level 2, City Center Plaza, Sector 11, Uttara, Dhaka</p>
+                                        <p class="text-[10px] text-slate-400 italic mt-0.5">(Opposite City Bank branch, Main Avenue)</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-3.5 items-start">
+                                    <span class="text-brandblue text-base mt-0.5"><i class="fa-solid fa-phone-volume"></i></span>
+                                    <div>
+                                        <h4 class="font-bold text-branddark">Direct Phone Hotline</h4>
+                                        <a href="tel:+8801712345678" class="text-slate-500 hover:text-brandblue font-semibold transition-colors">01712-345678</a>
+                                        <p class="text-[10px] text-slate-400 mt-0.5">(Available 10 AM to 9 PM)</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-3.5 items-start">
+                                    <span class="text-brandblue text-base mt-0.5"><i class="fa-brands fa-whatsapp-square"></i></span>
+                                    <div>
+                                        <h4 class="font-bold text-branddark">WhatsApp Business chat</h4>
+                                        <button onclick="openWhatsAppChat('Hi TechPoint, checking item availability')" class="text-brandgreen hover:underline font-semibold flex items-center gap-1">
+                                            01712-345678 <i class="fa-solid fa-external-link text-[8px]"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Store Operating Schedule Matrix -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 shadow-sm">
+                            <h3 class="font-bold text-xs uppercase text-branddark tracking-wider flex items-center justify-between">
+                                <span>Weekly Business Schedule</span>
+                                <span class="bg-emerald-50 text-[10px] text-brandgreen font-bold px-2 py-0.5 rounded">Tuesday Closed</span>
+                            </h3>
+
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                                    <span class="text-slate-500">Saturday</span>
+                                    <span class="font-semibold text-slate-800">10:00 AM - 8:30 PM</span>
+                                </div>
+                                <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                                    <span class="text-slate-500">Sunday</span>
+                                    <span class="font-semibold text-slate-800">10:00 AM - 8:30 PM</span>
+                                </div>
+                                <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                                    <span class="text-slate-500">Monday</span>
+                                    <span class="font-semibold text-slate-800">10:00 AM - 8:30 PM</span>
+                                </div>
+                                <div class="flex justify-between border-b border-slate-100 pb-1.5 text-slate-400">
+                                    <span>Tuesday (Weekly Holiday)</span>
+                                    <span class="font-semibold uppercase tracking-wider">Closed</span>
+                                </div>
+                                <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                                    <span class="text-slate-500">Wednesday</span>
+                                    <span class="font-semibold text-slate-800">10:00 AM - 8:30 PM</span>
+                                </div>
+                                <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                                    <span class="text-slate-500">Thursday</span>
+                                    <span class="font-semibold text-slate-800">10:00 AM - 8:30 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Friday</span>
+                                    <span class="font-semibold text-slate-800">10:00 AM - 8:30 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Contact Form & Styled SVG Road Map -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- Contact Message Form -->
+                        <div class="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-branddark mb-5">Drop Us A Quick Message</h3>
+                            
+                            <form id="store-contact-form" onsubmit="submitStoreQuery(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="space-y-1.5">
+                                        <label for="sc-name" class="text-[10px] font-bold text-branddark uppercase tracking-wider block">Your Full Name</label>
+                                        <input type="text" id="sc-name" required placeholder="Rahim Uddin" class="w-full bg-slate-50 border border-slate-300 focus:border-brandblue rounded-lg px-4 py-2.5 text-xs text-branddark outline-none transition-colors">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label for="sc-phone" class="text-[10px] font-bold text-branddark uppercase tracking-wider block">Your Mobile Number</label>
+                                        <input type="tel" id="sc-phone" required placeholder="017XX-XXXXXX" class="w-full bg-slate-50 border border-slate-300 focus:border-brandblue rounded-lg px-4 py-2.5 text-xs text-branddark outline-none transition-colors">
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="sc-topic" class="text-[10px] font-bold text-branddark uppercase tracking-wider block">Reason For Inquiry</label>
+                                    <select id="sc-topic" required class="w-full bg-slate-50 border border-slate-300 focus:border-brandblue rounded-lg px-4 py-2.5 text-xs text-branddark outline-none transition-colors">
+                                        <option value="" disabled selected>Select Inquiry Topic...</option>
+                                        <option value="stock">Check Gadget / Accessories Stock Availability</option>
+                                        <option value="repair">Book Laptop / Mobile Repair slot</option>
+                                        <option value="warranty">Claim warranty or request replacements</option>
+                                        <option value="complaint">General feedback or bulk order requirements</option>
+                                    </select>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="sc-msg" class="text-[10px] font-bold text-branddark uppercase tracking-wider block">Details / Device Model</label>
+                                    <textarea id="sc-msg" rows="4" required placeholder="Please write device name, model and details here..." class="w-full bg-slate-50 border border-slate-300 focus:border-brandblue rounded-lg p-4 text-xs text-branddark outline-none transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-3.5 rounded-lg bg-brandblue hover:bg-blue-800 text-white font-bold text-xs uppercase tracking-wider transition-all shadow flex items-center justify-center gap-2">
+                                    Send Message <i class="fa-solid fa-paper-plane text-xs"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Styled Local Area Mock Map Design (Clean Road Grid showing precisely how to navigate) -->
+                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 h-64 relative shadow-sm flex flex-col justify-end p-5">
+                            <div class="absolute inset-0 bg-slate-100 flex items-center justify-center overflow-hidden">
+                                <div class="absolute w-[180%] h-[180%] bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px] opacity-25"></div>
+                                
+                                <!-- Realistic Simulated Road Vectors (Visual representation of Mirpur 10 circle block) -->
+                                <svg class="absolute inset-0 w-full h-full text-slate-300/60" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Main Cross Road -->
+                                    <line x1="0" y1="120" x2="600" y2="120" stroke="#cbd5e1" stroke-width="48" />
+                                    <line x1="280" y1="0" x2="280" y2="300" stroke="#cbd5e1" stroke-width="48" />
+                                    <!-- Central Roundabout Circle (Mirpur 10 style circle) -->
+                                    <circle cx="280" cy="120" r="45" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="8" />
+                                    <!-- Road markings -->
+                                    <line x1="0" y1="120" x2="600" y2="120" stroke="#ffffff" stroke-width="2" stroke-dasharray="10, 10" />
+                                    <line x1="280" y1="0" x2="280" y2="300" stroke="#ffffff" stroke-width="2" stroke-dasharray="10, 10" />
+                                </svg>
+
+                                <!-- Central Interactive Map Pin -->
+                                <div class="relative z-10 flex flex-col items-center">
+                                    <div class="w-11 h-11 bg-brandblue text-white rounded-full flex items-center justify-center shadow-lg shadow-brandblue/30 animate-bounce mb-2">
+                                        <i class="fa-solid fa-store text-base"></i>
+                                    </div>
+                                    <span class="text-[10px] font-extrabold text-branddark bg-white border border-slate-300 px-2 py-0.5 rounded shadow">TechPoint Electronics</span>
+                                    <span class="text-[8px] text-slate-500 uppercase tracking-widest font-semibold mt-0.5">City Center Plaza, Sector 11</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Bottom control panel -->
+                            <div class="relative z-10 bg-white/95 border border-slate-200 p-3 rounded-lg text-xs flex justify-between items-center shadow">
+                                <span class="font-semibold text-slate-700">Sector 11 Main Road, Uttara</span>
+                                <a href="https://maps.google.com" target="_blank" class="text-brandblue font-bold hover:underline flex items-center gap-1">Open Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Custom Simulated WhatsApp Modal (Enables direct local interaction experiences on screen) -->
+    <div id="whatsapp-sim-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-200">
+            <!-- Header WhatsApp themed bar -->
+            <div class="bg-emerald-600 text-white p-5 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-lg"><i class="fa-brands fa-whatsapp text-2xl"></i></div>
+                <div>
+                    <h4 class="font-bold text-xs sm:text-sm">TechPoint Support Coordinator</h4>
+                    <p class="text-[10px] text-emerald-100">Live • Responds within 10 minutes</p>
+                </div>
+                <button onclick="closeWhatsAppModal()" class="ml-auto text-emerald-200 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            
+            <!-- Message Body Sim -->
+            <div class="p-6 space-y-4 bg-slate-50">
+                <p class="text-xs text-slate-600 leading-relaxed">We will direct your browser now to send the following pre-formatted query message directly to our WhatsApp support number: <strong class="text-branddark">01712-345678</strong></p>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 italic text-xs text-slate-700" id="whatsapp-draft-area">
+                    <!-- Message text generated by dynamic trigger -->
+                </div>
+                <div class="text-[10px] text-slate-400">If you are using desktop, make sure you have WhatsApp Web or WhatsApp Desktop software configured.</div>
+            </div>
+
+            <!-- Footer Action buttons -->
+            <div class="p-5 border-t border-slate-200 flex justify-end gap-3 bg-white">
+                <button onclick="closeWhatsAppModal()" class="px-4 py-2 border border-slate-300 text-slate-600 text-xs font-bold rounded hover:bg-slate-50 transition-colors">Cancel</button>
+                <button onclick="executeWhatsAppRedirect()" class="px-5 py-2 bg-brandgreen hover:bg-emerald-700 text-white text-xs font-bold rounded flex items-center gap-1.5 transition-colors">
+                    Send Message <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom TechPoint Toast Notification Engine -->
+    <div id="techpoint-toast" class="fixed bottom-6 right-6 z-[100] transform translate-y-24 opacity-0 transition-all duration-300 bg-white border border-slate-200 p-4 rounded-xl flex items-center gap-3 shadow-2xl max-w-sm">
+        <div id="toast-state-icon" class="w-10 h-10 rounded-full flex items-center justify-center text-lg"></div>
+        <div>
+            <h4 id="toast-title-text" class="font-bold text-xs sm:text-sm text-branddark"></h4>
+            <p id="toast-desc-text" class="text-[11px] text-slate-500 mt-0.5 leading-relaxed"></p>
+        </div>
+        <button onclick="hideTechToast()" class="text-slate-400 hover:text-slate-600 text-xs ml-4"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Solid, Authentic Store Footer -->
+    <footer class="border-t border-slate-200 bg-branddark text-slate-400 pt-16 pb-8 mt-auto relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Col 1: Store Bio -->
+                <div class="md:col-span-4 space-y-5">
+                    <div class="flex items-center gap-3" onclick="navigateTo('home')">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded flex items-center justify-center shadow-md">
+                            <i class="fa-solid fa-laptop-medical"></i>
+                        </div>
+                        <div>
+                            <span class="text-base font-extrabold tracking-tight text-white block">TechPoint Electronics</span>
+                            <span class="text-[9px] tracking-widest text-slate-500 uppercase block -mt-1">Genuine Retail & Fast Fixes</span>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed font-light">
+                        Serving the Mirpur neighborhood with original accessories, premium earbuds, powerbanks, smartwatches, and guaranteed same-day mobile repairs. Visited by local residents daily.
+                    </p>
+                    <div class="flex gap-2.5 pt-1">
+                        <a href="#" class="w-9 h-9 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-all"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                        <a href="#" class="w-9 h-9 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-all"><i class="fa-brands fa-youtube text-xs"></i></a>
+                        <a href="#" class="w-9 h-9 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition-all"><i class="fa-brands fa-instagram text-xs"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="md:col-span-2 space-y-4">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Store links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">Home Lounge</button></li>
+                        <li><button onclick="navigateTo('products')" class="hover:text-white transition-colors">Products Shop</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-white transition-colors">Hardware Repairs</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-white transition-colors">Our History</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-white transition-colors">Store Coordinates</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Outlet coordinates -->
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Store Directions</h4>
+                    <ul class="space-y-3.5 text-xs font-light">
+                        <li class="flex gap-2.5 items-start">
+                            <span class="text-blue-500 text-sm mt-0.5"><i class="fa-solid fa-map-pin"></i></span>
+                            <span>Shop #14, Level 2, City Center Plaza, Sector 11, Uttara, Dhaka</span>
+                        </li>
+                        <li class="flex gap-2.5 items-start">
+                            <span class="text-blue-500 text-sm mt-0.5"><i class="fa-solid fa-envelope"></i></span>
+                            <span class="break-all">support@techpointelectronics.com</span>
+                        </li>
+                        <li class="flex gap-2.5 items-start">
+                            <span class="text-blue-500 text-sm mt-0.5"><i class="fa-solid fa-phone-flip"></i></span>
+                            <span>Hotline: 01712-345678</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Trust Badge Widget -->
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">In-Store Promise</h4>
+                    <p class="text-[11px] leading-relaxed">We strictly do not sell copy-cat, duplicate, or loose non-branded accessories. Walk-in and check official verification codes yourself.</p>
+                    <div class="bg-slate-800 p-3.5 rounded-lg border border-slate-700 text-[10px] text-slate-300 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-brandblue text-blue-400 text-xl"></i>
+                        <span><strong>Official Tech Warranty</strong><br>Standard replacement assurance on all products.</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright footer bar -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-4">
+                <p>&copy; 2026 TechPoint Electronics. All rights reserved operating in city branches.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:underline">Store Privacy Charter</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:underline">Hardware Repair terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ============================================= -->
+    <!-- JAVASCRIPT ENGINE & DYNAMIC ROUTER CONTROLLERS -->
+    <!-- ============================================= -->
+    <script>
+        // Virtual Router Engine for SPA experience
+        function navigateTo(pageId) {
+            const pages = ['home', 'products', 'services', 'about', 'contact'];
+            
+            pages.forEach(p => {
+                const element = document.getElementById(`page-${p}`);
+                if (p === pageId) {
+                    element.classList.remove('page-hidden');
+                    element.classList.add('page-active');
+                } else {
+                    element.classList.remove('page-active');
+                    element.classList.add('page-hidden');
+                }
+            });
+
+            // Update Header Navigation Active States
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-page') === pageId) {
+                    btn.className = "nav-btn px-4 py-2 text-sm font-semibold tracking-wide rounded-md transition-all text-brandblue bg-brandlightblue";
+                } else {
+                    btn.className = "nav-btn px-4 py-2 text-sm font-semibold tracking-wide rounded-md transition-all text-slate-600 hover:bg-slate-100 hover:text-branddark";
+                }
+            });
+
+            // Update Mobile Drawer Navigation Active States
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-page') === pageId) {
+                    btn.className = "mobile-nav-btn text-left py-3 px-4 rounded-lg text-sm font-bold text-brandblue bg-brandlightblue";
+                } else {
+                    btn.className = "mobile-nav-btn text-left py-3 px-4 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-100";
+                }
+            });
+
+            // Scroll immediately back to top smoothly
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Hamburger Menu Toggle
+        const burgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const burgerIcon = document.getElementById('hamburger-icon');
+
+        burgerBtn.addEventListener('click', () => {
+            toggleMenu();
+        });
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                burgerIcon.className = "fa-solid fa-bars text-lg";
+            } else {
+                burgerIcon.className = "fa-solid fa-xmark text-lg";
+            }
+        }
+
+
+        // Authentic Local Store Reviews list
+        const reviewsDatabase = [
+            {
+                quote: "My Xiaomi device fell down and the screen completely shattered. Checked dynamic pricing options on this site and visited the Mirpur-10 outlet. The engineer replaced my display in 45 mins. Flawless service with 30 days guarantee card!",
+                name: "Ashfaqur Rahman",
+                sub: "Mirpur 11 Resident"
+            },
+            {
+                quote: "Purchased the Anker Life Note 3i from TechPoint. They guided me with the QR authenticity checklist in front of my eyes. Excellent store reliability, highly recommended neighborhood hub.",
+                name: "Tanzimul Islam",
+                sub: "Uttara Sector 11 Local"
+            },
+            {
+                quote: "Same-day mobile battery replacement done efficiently. The diagnostic engineers explain exactly where the motherboard heating issue is originating. Highly trust Sajjad and Sajeeb at the service desk.",
+                name: "Zinat Ara Begum",
+                sub: "Pallabi Local Resident"
+            }
+        ];
+
+        let activeReviewIndex = 0;
+
+        function slideReviews(direction) {
+            activeReviewIndex += direction;
+            if (activeReviewIndex < 0) {
+                activeReviewIndex = reviewsDatabase.length - 1;
+            } else if (activeReviewIndex >= reviewsDatabase.length) {
+                activeReviewIndex = 0;
+            }
+
+            const targetReview = reviewsDatabase[activeReviewIndex];
+
+            const quoteEl = document.getElementById('local-review-quote');
+            const nameEl = document.getElementById('local-review-name');
+            const subEl = document.getElementById('local-review-sub');
+
+            // Apply quick visual fade
+            quoteEl.style.opacity = 0;
+            nameEl.style.opacity = 0;
+            subEl.style.opacity = 0;
+
+            setTimeout(() => {
+                quoteEl.innerText = `"${targetReview.quote}"`;
+                nameEl.innerText = targetReview.name;
+                subEl.innerText = targetReview.sub;
+
+                quoteEl.style.opacity = 1;
+                nameEl.style.opacity = 1;
+                subEl.style.opacity = 1;
+            }, 180);
+        }
+
+        // Auto rotation of local client reviews every 8 seconds
+        setInterval(() => {
+            slideReviews(1);
+        }, 8000);
+
+
+        // Product Catalog client-side search logic
+        function filterProductList() {
+            const input = document.getElementById('product-search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card-node');
+
+            cards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const description = card.querySelector('p').innerText.toLowerCase();
+                const cat = card.querySelector('div.text-\\[10px\\]').innerText.toLowerCase();
+
+                if (title.includes(input) || description.includes(input) || cat.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function filterProductCategory(category) {
+            const cards = document.querySelectorAll('.product-card-node');
+
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-cat');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            // Update Active Category button designs
+            document.querySelectorAll('.prod-cat-btn').forEach(btn => {
+                btn.className = "prod-cat-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-white border border-slate-300 text-slate-600 hover:text-brandblue hover:border-brandblue";
+            });
+            document.getElementById(`p-btn-${category}`).className = "prod-cat-btn px-4 py-2 rounded-full text-xs font-bold tracking-wide uppercase transition-all bg-brandblue text-white shadow-sm";
+        }
+
+
+        // Mobile Repair Estimator Model Family Matrix Loader
+        const modelMatrix = {
+            apple: [
+                { id: "iphone13", name: "iPhone 13 / 13 Pro" },
+                { id: "iphone14", name: "iPhone 14 / 14 Pro" },
+                { id: "iphone15", name: "iPhone 15 / 15 Pro Max" }
+            ],
+            samsung: [
+                { id: "galaxy_a", name: "Galaxy A Series (A15, A35, A54)" },
+                { id: "galaxy_s", name: "Galaxy S Series (S22, S23, S24)" },
+                { id: "galaxy_m", name: "Galaxy M Series (M14, M34)" }
+            ],
+            xiaomi: [
+                { id: "redmi_note", name: "Redmi Note Series (11, 12, 13 Pro)" },
+                { id: "pocos", name: "Poco Series (X5, X6 Pro, F5)" },
+                { id: "mi_flag", name: "Xiaomi Flagships (Mi 12, 13, 14)" }
+            ],
+            realme: [
+                { id: "real_number", name: "Realme Numbers (9 Pro, 11 Pro, 12)" },
+                { id: "real_c", name: "Realme C Series (C55, C67)" }
+            ],
+            oneplus: [
+                { id: "one_nord", name: "Nord Series (Nord CE 3, CE 4)" },
+                { id: "one_flag", name: "OnePlus Flagships (10R, 11, 12)" }
+            ]
+        };
+
+        function updateCalcModels() {
+            const brandSel = document.getElementById('calc-brand').value;
+            const modelSel = document.getElementById('calc-model');
+
+            // Clear legacy options
+            modelSel.innerHTML = "";
+
+            if (modelMatrix[brandSel]) {
+                modelMatrix[brandSel].forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.id;
+                    opt.innerText = item.name;
+                    modelSel.appendChild(opt);
+                });
+            } else {
+                const defOpt = document.createElement('option');
+                defOpt.value = "";
+                defOpt.innerText = "Please choose brand first...";
+                modelSel.appendChild(defOpt);
+            }
+        }
+
+        // Live calculation logic simulating real repair center rate grids
+        function calculateRepairBill() {
+            const brand = document.getElementById('calc-brand').value;
+            const model = document.getElementById('calc-model').value;
+            const issue = document.getElementById('calc-issue').value;
+
+            const calcResultBox = document.getElementById('calc-result-box');
+
+            if (!brand || !model || !issue) {
+                triggerTechToast('error', 'Incomplete Specs', 'Please fill in all three steps to calculate repair estimate.');
+                return;
+            }
+
+            // High accuracy pricing simulations based on local parts matrixes
+            let basePrice = 0;
+            let timeEstimate = "45 Minutes";
+            let warranty = "30 Days Local Store Warranty";
+
+            // Issue base weights
+            if (issue === 'screen') {
+                basePrice = brand === 'apple' ? 120 : (brand === 'samsung' ? 85 : 45);
+                timeEstimate = "1 Hour";
+            } else if (issue === 'battery') {
+                basePrice = brand === 'apple' ? 45 : 25;
+                timeEstimate = "30 Minutes";
+            } else if (issue === 'charging') {
+                basePrice = 15;
+                timeEstimate = "40 Minutes";
+            } else if (issue === 'camera') {
+                basePrice = brand === 'apple' ? 35 : 20;
+                timeEstimate = "45 Minutes";
+            } else {
+                basePrice = 18;
+                timeEstimate = "1.5 Hours";
+            }
+
+            // Premium modifier for flagship line devices
+            if (model === 'iphone15' || model === 'galaxy_s' || model === 'mi_flag') {
+                basePrice += 40;
+            }
+
+            const taxAndLabor = Math.floor(basePrice * 0.1) + 10;
+            const finalTotal = basePrice + taxAndLabor;
+
+            // Paint result UI with structural breakdown card
+            calcResultBox.innerHTML = `
+                <div class="space-y-4">
+                    <div class="border-b border-slate-200 pb-3">
+                        <span class="text-[9px] bg-brandblue/10 text-brandblue px-2 py-0.5 rounded font-bold uppercase tracking-wide">Estimate Receipt</span>
+                        <h4 class="font-extrabold text-sm text-branddark mt-1">Calculated Estimate Breakdown</h4>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between text-slate-500">
+                            <span>OEM Certified Part Cost:</span>
+                            <span class="font-semibold text-slate-800">$${basePrice}.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-500">
+                            <span>Labor Fee & Diagnostics:</span>
+                            <span class="font-semibold text-slate-800">$${taxAndLabor}.00</span>
+                        </div>
+                        <div class="flex justify-between border-t border-slate-200 pt-2 text-branddark font-extrabold text-sm">
+                            <span>Grand Total Bill:</span>
+                            <span class="text-brandblue">$${finalTotal}.00</span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 bg-blue-50/50 rounded-lg border border-blue-100 space-y-1.5 text-[11px] text-slate-600">
+                        <p class="flex items-center gap-1.5 font-semibold text-branddark"><i class="fa-solid fa-clock text-blue-500"></i> Service Duration: <span class="text-blue-600">${timeEstimate}</span></p>
+                        <p class="flex items-center gap-1.5 font-semibold text-branddark"><i class="fa-solid fa-shield text-blue-500"></i> Guarantee: <span class="text-blue-600">${warranty}</span></p>
+                    </div>
+                </div>
+                <button onclick="triggerWhatsAppRepair('${brand.toUpperCase()}', '${timeEstimate}', '$${finalTotal}.00')" class="w-full py-3 bg-brandgreen hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Book Slot via WhatsApp
+                </button>
+            `;
+
+            triggerTechToast('success', 'Bill Calculated!', 'Repair cost processed on current genuine parts market index.');
+        }
+
+
+        // Live WhatsApp Message Coordinator State Variables
+        let currentWADraftMessage = "";
+
+        function openWhatsAppChat(msg) {
+            currentWADraftMessage = msg;
+            showWhatsAppModal(msg);
+        }
+
+        function triggerWhatsAppOrder(prodName, price) {
+            currentWADraftMessage = `Hello TechPoint, I want to inquire about: ${prodName} (Listed Price: ${price}). Is this item physically available at your Mirpur outlet today?`;
+            showWhatsAppModal(currentWADraftMessage);
+        }
+
+        function triggerWhatsAppRepair(brand, duration, price) {
+            currentWADraftMessage = `Hi TechPoint, I calculated a repair estimate for my ${brand} device on your website. Estimated cost: ${price}. I would like to book a repair slot today. Please confirm availability.`;
+            showWhatsAppModal(currentWADraftMessage);
+        }
+
+        function showWhatsAppModal(message) {
+            const modal = document.getElementById('whatsapp-sim-modal');
+            const draftArea = document.getElementById('whatsapp-draft-area');
+            
+            draftArea.innerText = `"${message}"`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWhatsAppModal() {
+            const modal = document.getElementById('whatsapp-sim-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeWhatsAppRedirect() {
+            closeWhatsAppModal();
+            const formattedMsg = encodeURIComponent(currentWADraftMessage);
+            const waURL = `https://wa.me/8801712345678?text=${formattedMsg}`;
+            
+            // Open window simulation safely
+            window.open(waURL, '_blank');
+            triggerTechToast('success', 'WhatsApp Triggered', 'Opening chat window for live store support coordination.');
+        }
+
+
+        // Custom Retail Notification System
+        function triggerTechToast(type, title, desc) {
+            const toast = document.getElementById('techpoint-toast');
+            const icon = document.getElementById('toast-state-icon');
+            const titleEl = document.getElementById('toast-title-text');
+            const descEl = document.getElementById('toast-desc-text');
+
+            if (type === 'success') {
+                toast.className = "fixed bottom-6 right-6 z-[100] transform transition-all duration-300 bg-white border border-emerald-500/30 p-4 rounded-xl flex items-center gap-3 shadow-2xl max-w-sm";
+                icon.className = "w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-lg";
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else {
+                toast.className = "fixed bottom-6 right-6 z-[100] transform transition-all duration-300 bg-white border border-amber-500/30 p-4 rounded-xl flex items-center gap-3 shadow-2xl max-w-sm";
+                icon.className = "w-10 h-10 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center text-lg";
+                icon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+            }
+
+            titleEl.innerText = title;
+            descEl.innerText = desc;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+
+            setTimeout(() => {
+                hideTechToast();
+            }, 6000);
+        }
+
+        function hideTechToast() {
+            const toast = document.getElementById('techpoint-toast');
+            toast.classList.add('translate-y-24', 'opacity-0');
+        }
+
+
+        // In-store inquiry form submission pipeline
+        function submitStoreQuery(event) {
+            event.preventDefault();
+            const name = document.getElementById('sc-name').value;
+            const phone = document.getElementById('sc-phone').value;
+            const topic = document.getElementById('sc-topic').value;
+
+            if (name && phone && topic) {
+                triggerTechToast('success', 'Inquiry Saved!', `Thank you ${name}. Our help desk will review your ${topic.toUpperCase()} query and call you back in 15 minutes.`);
+                document.getElementById('store-contact-form').reset();
+            }
+        }
+
+        // Live calculation of business hours status on page load
+        window.onload = function() {
+            const d = new Date();
+            const day = d.getDay(); // 0 is Sunday, 2 is Tuesday
+            const hour = d.getHours();
+            const minute = d.getMinutes();
+
+            const indicator = document.getElementById('live-store-indicator');
+
+            // Store Closed on Tuesday (day === 2)
+            if (day === 2) {
+                indicator.innerHTML = '<span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span> Closed Today (Tuesday)';
+                indicator.className = "flex items-center gap-1.5 text-red-500";
+            } else if (hour >= 10 && (hour < 20 || (hour === 20 && minute <= 30))) {
+                indicator.innerHTML = '<span class="w-2.5 h-2.5 bg-brandgreen rounded-full animate-pulse"></span> Open Now (Closes 8:30 PM)';
+                indicator.className = "flex items-center gap-1.5 text-emerald-600";
+            } else {
+                indicator.innerHTML = '<span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span> Closed Now (Opens 10 AM)';
+                indicator.className = "flex items-center gap-1.5 text-red-500";
+            }
+        }
+    </script>
+</body>
+</html>
